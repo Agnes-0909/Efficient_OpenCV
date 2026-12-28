@@ -1,0 +1,73 @@
+测试项 ID,分组,算子或流程,输入或操作,对照类型,OpenCV 对照
+threshold,基础与阈值,threshold,U8 二值化,单函数,threshold (96)
+and,基础与阈值,bitwise_and,U8,单函数,bitwise_and
+or,基础与阈值,bitwise_or,U8,单函数,bitwise_or
+not,基础与阈值,bitwise_not,U8,单函数,bitwise_not
+countNonZero,基础与阈值,countNonZero,二值掩膜,单函数,countNonZero
+boxMask,基础与阈值,boundingRect,掩膜,单函数,boundingRect
+inRange,颜色与筛选,inRange,HSV 单区间,单函数,inRange
+inRangeMulti,颜色与筛选,inRangeMulti,HSV 四正选四排除,组合流程,8 次 inRange + 掩膜逻辑运算
+nvBgr,颜色与筛选,cvtColor,NV12 → BGR,单函数,cvtColorTwoPlane
+nvGrayPacked,颜色与筛选,cvtColor,紧密 NV12 → 灰度,单函数,"cvtColor, COLOR_YUV2GRAY_NV12"
+nvHsv,颜色与筛选,cvtColor,NV12 → HSV,组合流程,cvtColorTwoPlane + cvtColor
+bgrHsv,颜色与筛选,cvtColor,BGR → HSV,单函数,cvtColor
+bgrGray,颜色与筛选,cvtColor,BGR → 灰度,单函数,cvtColor
+grayBgr,颜色与筛选,cvtColor,灰度 → BGR,单函数,cvtColor
+nvMask,颜色与筛选,nv12ToMask,四正选四排除，预建表,组合流程,两次转色 + 8 区间筛选
+nvFused,颜色与筛选,nv12ToMaskCloseOpen3x3,预建表，掩膜与闭开,组合流程,两次转色 + 8 区间筛选 + 闭开
+bgrGrayThresholdSplit,颜色与筛选,cvtColor + threshold,BGR 转灰度、阈值 96,组合流程,cvtColor + threshold
+bgrToMaskSplit,颜色与筛选,cvtColor + inRangeMulti,BGR 转 HSV、四正选四排除,组合流程,cvtColor + 8 次 inRange + 掩膜逻辑运算
+bgrGrayThreshold,颜色与筛选,bgrGrayThreshold,BGR 转灰度、阈值 96,组合流程,cvtColor + threshold
+bgrToMask,颜色与筛选,bgrToMask,BGR 转 HSV、四正选四排除,组合流程,cvtColor + 8 次 inRange + 掩膜逻辑运算
+erode,形态学,erode3x3,十字核,单函数,erode
+dilate,形态学,dilate3x3,十字核,单函数,dilate
+morphErode,形态学,morphologyEx,腐蚀,单函数,morphologyEx
+morphDilate,形态学,morphologyEx,膨胀,单函数,morphologyEx
+open,形态学,morphologyEx,开运算,单函数,morphologyEx
+close,形态学,morphologyEx,闭运算,单函数,morphologyEx
+closeOpen,形态学,closeOpen3x3,通用闭开,组合流程,两次 morphologyEx
+binaryCloseOpen,形态学,binaryCloseOpen3x3,二值闭开,组合流程,两次 morphologyEx
+nearest,缩放,resize,最近邻 612×512 → 2448×2048,单函数,"resize, INTER_NEAREST"
+linear,缩放,resize,双线性 612×512 → 2448×2048,单函数,"resize, INTER_LINEAR"
+linear2,缩放,resize,双线性 1224×1024 → 2448×2048,单函数,"resize, INTER_LINEAR"
+linearOther,缩放,resize,双线性 685×577 → 2448×2048,单函数,"resize, INTER_LINEAR"
+argmax,张量解码,argmax,合成 INT8 NCHW 8 通道,组合流程,逐通道 compare + setTo + max
+argmaxToMask,张量解码,argmaxToMask,合成 INT8 NCHW 8 通道,组合流程,逐通道求最大索引后 compare
+classToMask,张量解码,classToMask,七类合成图选类别 3,单函数,"compare, CMP_EQ"
+thresholdToMask,张量解码,thresholdToMask,合成 FP32 单通道,单函数,"compare, CMP_GT"
+thresholdF16,张量解码,thresholdToMask,合成 FP16 单通道,组合流程,convertFp16 + compare
+thresholdS8,张量解码,thresholdToMask,合成 INT8 单通道，固定量化,单函数,INT8 直接 compare(q > 0)
+components,连通域、轮廓与 Polygon,connectedComponents,8 连通,单函数,"connectedComponents, CCL_WU"
+componentsStats,连通域、轮廓与 Polygon,connectedComponentsWithStats,8 连通,单函数,"connectedComponentsWithStats, CCL_WU"
+externalStats,连通域、轮廓与 Polygon,externalContourStats,外轮廓统计,组合流程,findContours + boundingRect + contourArea
+findContours,连通域、轮廓与 Polygon,findContours,外轮廓 ContourBuffer,单函数,"findContours, RETR_EXTERNAL"
+findContoursPoly,连通域、轮廓与 Polygon,findContours,外轮廓 PolygonBuffer,单函数,"findContours, RETR_EXTERNAL"
+findContoursTree,连通域、轮廓与 Polygon,findContours,含孔洞与层级,单函数,"findContours, RETR_TREE"
+findClassContours,连通域、轮廓与 Polygon,findClassContours,合成 7 类前景,组合流程,逐类 compare + findContours
+maskToPolygons,连通域、轮廓与 Polygon,maskToPolygons,合成掩膜 ε=0.5 px,组合流程,findContours + 面积筛选 + approxPolyDP
+labelMapToPolygons,连通域、轮廓与 Polygon,labelMapToPolygons,合成 7 类前景 ε=0.5 px,组合流程,逐类 compare + 提取、筛选、简化
+resizeMask,连通域、轮廓与 Polygon,resizeMaskToPolygons,二值，4 倍最近邻后提取,组合流程,resize + 二值提取、筛选、简化
+resizeLabel,连通域、轮廓与 Polygon,resizeLabelMapToPolygons,七类，4 倍最近邻后提取,组合流程,resize + 逐类提取、筛选、简化
+boxPts,几何与绘制,boundingRect,点集，1239 条轮廓,单函数,boundingRect
+arcLength,几何与绘制,arcLength,1239 条轮廓,单函数,arcLength
+contourArea,几何与绘制,contourArea,1239 条轮廓,单函数,contourArea
+moments,几何与绘制,moments,"1,239 条，hc_cv 提供 0～2 阶原始矩",输出范围不同,moments（含高阶矩）
+pointPolygonTest,几何与绘制,pointPolygonTest,含距离，每条 1 个点,单函数,pointPolygonTest
+convexHull,几何与绘制,convexHull,1239 条轮廓,单函数,convexHull
+minAreaRect,几何与绘制,minAreaRect,1239 条轮廓,单函数,minAreaRect
+approxPolyDP,几何与绘制,approxPolyDP,1239 条逐个简化，ε=0.5 px,单函数,逐环 approxPolyDP
+approxPolyDPBatch,几何与绘制,approxPolyDPBatch,1239 条批量简化，ε=0.5 px,批量对循环,循环逐环 approxPolyDP
+perspectiveTransform,几何与绘制,perspectiveTransform,全部轮廓顶点，单次变换,单函数,"perspectiveTransform, CV_64F"
+fillPoly,几何与绘制,fillPoly,1239 条原始轮廓一次填充,单函数,"fillPoly, LINE_8"
+scores1xSplit,张量到 Polygon,argmax + labelMapToPolygons,8 通道 INT8 NCHW 2448×2048 原尺寸,组合流程,逐通道 compare + setTo + max + 逐类提取、筛选、简化
+scores1xFused,张量到 Polygon,argmaxToPolygons,8 通道 INT8 NCHW 2448×2048 原尺寸,组合流程,逐通道 compare + setTo + max + 逐类提取、筛选、简化
+scores4xSplit,张量到 Polygon,argmax + resizeLabelMapToPolygons,8 通道 INT8 NCHW 612×512 → 2448×2048,组合流程,逐通道 compare + setTo + max + resize + 逐类提取、筛选、简化
+scores4xFused,张量到 Polygon,argmaxToPolygons,8 通道 INT8 NCHW 612×512 → 2448×2048,组合流程,逐通道 compare + setTo + max + resize + 逐类提取、筛选、简化
+cutS81xSplit,张量到 Polygon,thresholdToMask + maskToPolygons,单通道 S8 2448×2048 原尺寸,组合流程,compare + 外轮廓、筛选、简化
+cutS84xSplit,张量到 Polygon,thresholdToMask + resizeMaskToPolygons,单通道 S8 612×512 → 2448×2048,组合流程,compare + resize + 外轮廓、筛选、简化
+cutF321xSplit,张量到 Polygon,thresholdToMask + maskToPolygons,单通道 F32 2448×2048 原尺寸,组合流程,compare + 外轮廓、筛选、简化
+cutF324xSplit,张量到 Polygon,thresholdToMask + resizeMaskToPolygons,单通道 F32 612×512 → 2448×2048,组合流程,compare + resize + 外轮廓、筛选、简化
+cutS81xFused,张量到 Polygon,thresholdToPolygons,单通道 S8 2448×2048 原尺寸,组合流程,compare + 外轮廓、筛选、简化
+cutS84xFused,张量到 Polygon,thresholdToPolygons,单通道 S8 612×512 → 2448×2048,组合流程,compare + resize + 外轮廓、筛选、简化
+cutF321xFused,张量到 Polygon,thresholdToPolygons,单通道 F32 2448×2048 原尺寸,组合流程,compare + 外轮廓、筛选、简化
+cutF324xFused,张量到 Polygon,thresholdToPolygons,单通道 F32 612×512 → 2448×2048,组合流程,compare + resize + 外轮廓、筛选、简化

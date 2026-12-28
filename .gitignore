@@ -1,0 +1,6 @@
+/build/
+/build-*/
+.DS_Store
+__pycache__/
+docs/*
+!docs/hc_cv_v8_vs_OpenCV_X5.pdf

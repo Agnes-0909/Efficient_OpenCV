@@ -1,0 +1,4 @@
+{
+  global: _ZN5hc_cv*; _ZNK5hc_cv*;
+  local: *;
+};
